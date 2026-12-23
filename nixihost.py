@@ -3,6 +3,8 @@ from pathlib import Path
 from html import escape
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 import argparse
+import struct
+import time
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -50,10 +52,15 @@ def build(out):
             raise ValueError(target)
         files[key]=redirect(target)
     files['assets/resume.pdf']=files['portfolio/media/resume.pdf']
+    # Older pages and third-party bookmark tools request the root icon.
+    icon=files['aragon-assets/favicon.png']
+    w,h=struct.unpack('>II',icon[16:24])
+    files['favicon.ico']=struct.pack('<HHHBBBBHHII',0,1,1,w,h,0,0,1,32,len(icon),22)+icon
+    timestamp=time.gmtime(int(git('log','-1','--format=%ct')))[:6]
     assert 'index.html' in files
     with ZipFile(out,'x',compression=ZIP_DEFLATED) as archive:
         for key, data in sorted(files.items()):
-            info=ZipInfo(key)
+            info=ZipInfo(key,date_time=timestamp)
             info.external_attr=0o100644<<16
             archive.writestr(info,data,compress_type=ZIP_DEFLATED,compresslevel=6)
     with ZipFile(out) as archive:

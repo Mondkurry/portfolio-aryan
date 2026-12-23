@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan Mondkar · The workshop</title>
+<meta name="description" content="Aryan Mondkar, Founding Mechanical Engineer at Gradient Robotics. Explore the workshop.">
+<link rel="icon" href="../aragon-assets/favicon.png">
+<link rel="preload" href="../aragon-assets/quivert.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../aragon-assets/instrument-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="map.css">
+</head>
+<body class="workshop">
+<header>
+ <div class="identity">
+  <h1>Aryan Mondkar.</h1>
+  <p>Working as a Founding Mechanical Engineer @ <a href="https://gradientrobotics.ai/" target="_blank" rel="noopener noreferrer">Gradient Robotics</a></p>
+ </div>
+ <nav aria-label="Main navigation">
+  <a href="index.html" aria-current="page">The workshop</a>
+  <a href="../projects.html">Projects</a>
+  <a href="../about.html">About</a>
+  <a href="../about.html#contact">Contact</a>
+  <a class="resume" href="../portfolio/media/resume.pdf" target="_blank" rel="noopener">Resume</a>
+ </nav>
+</header>
+<main>
+ <div id="world">
+  <picture><source id="stacked" media="(max-width: 719px) and (orientation:portrait)" srcset="map-stacked.webp">
+  <img id="still" src="map-wide.webp" fetchpriority="high" alt="The workshop with Gradient, Matic, internships, student teams, personal projects and the Bay"></picture>
+  <div id="hover" hidden aria-hidden="true"></div>
+  <canvas tabindex="-1" aria-label="Workshop map. Choose a project or use the zone links below. Space pauses or resumes motion."></canvas>
+  <div id="intro" hidden aria-hidden="true"><span>That’s me!</span>
+   <svg viewBox="0 0 88 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M85 4 Q32 0 4 52 M5 37 L4 52 L19 46"/>
+   </svg>
+  </div>
+ </div>
+ <div class="bottom">
+  <nav id="zones" aria-label="Workshop zones"></nav>
+  <div id="links" aria-live="polite"></div>
+ </div>
+ <a class="portrait" href="../about.html" aria-label="About Aryan"><img src="../portfolio/media/kx1ZcMHUWVF9GAKBJ5fHg4h9iA.png" width="128" height="128" alt="Aryan’s illustrated portrait"></a>
+ <div id="hint">Choose a zone to see projects</div>
+ <button hidden id="pause" aria-label="Pause motion">Ⅱ</button>
+</main>
+<script src="map.js" id="map-script"></script>
+<script defer src="../three-r169.js"></script>
+<script defer src="models.js"></script>
+<script defer src="shop.js"></script>
+<script defer src="office.js"></script>
+<script defer src="optics.js"></script>
+<script defer src="zones.js"></script>
+<script defer src="stand.js"></script>
+<script defer src="workshop.js"></script>
+</body>
+</html>
