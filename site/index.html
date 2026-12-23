@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FAF8F3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aryan Mondkar · The workshop</title>
 <meta name="description" content="Aryan Mondkar, Founding Mechanical Engineer at Gradient Robotics. Explore the workshop.">
 <link rel="icon" href="aragon-assets/favicon.png">
 <link rel="preload" href="aragon-assets/quivert.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="aragon-assets/instrument-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="campus/map.css">
+<link rel="stylesheet" href="campus/map.css?v=1.1.0">
 </head>
 <body class="workshop">
 <header>
@@ -26,8 +28,8 @@
 </header>
 <main>
  <div id="world">
-  <picture><source id="stacked" media="(max-width: 719px) and (orientation:portrait)" srcset="campus/map-stacked.webp">
-  <img id="still" src="campus/map-wide.webp" fetchpriority="high" alt="The workshop with Gradient, Matic, internships, student teams, personal projects and the Bay"></picture>
+  <picture><source id="stacked" media="(max-width: 719px) and (orientation:portrait)" srcset="campus/map-stacked.webp?v=1.1.0">
+  <img id="still" src="campus/map-wide.webp?v=1.1.0" fetchpriority="high" alt="The workshop with Gradient, Matic, internships, student teams, personal projects and the Bay"></picture>
   <div id="hover" hidden aria-hidden="true"></div>
   <canvas tabindex="-1" aria-label="Workshop map. Choose a project or use the zone links below. Space pauses or resumes motion."></canvas>
   <div id="intro" hidden aria-hidden="true"><span>That’s me!</span>
@@ -46,12 +48,12 @@
 </main>
 <script src="campus/map.js" id="map-script"></script>
 <script defer src="three-r169.js"></script>
-<script defer src="campus/models.js"></script>
+<script defer src="campus/models.js?v=1.1.0"></script>
 <script defer src="campus/shop.js"></script>
-<script defer src="campus/office.js"></script>
+<script defer src="campus/office.js?v=1.1.0"></script>
 <script defer src="campus/optics.js"></script>
 <script defer src="campus/zones.js"></script>
 <script defer src="campus/stand.js"></script>
-<script defer src="campus/workshop.js"></script>
+<script defer src="campus/workshop.js?v=1.1.0"></script>
 </body>
 </html>

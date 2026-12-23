@@ -1,40 +1,41 @@
 @font-face{font-family:Quivert;src:url(../aragon-assets/quivert.woff2)}
 @font-face{font-family:Instrument;src:url(../aragon-assets/instrument-500.woff2)}
-*{box-sizing:border-box}body{background:white;margin:0;color:#171817;font:16px Instrument,Arial,sans-serif;letter-spacing:-.025em}header,nav,header a,.tools,.bottom,#links{display:flex;align-items:center}
+:root{color-scheme:only light;--paper:#faf8f3;--ink:#232321;--panel:#fffefa;background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px Instrument,Arial,sans-serif;letter-spacing:-.025em}header,nav,header a,.tools,.bottom,#links{display:flex;align-items:center}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
 header{margin:0 3%;justify-content:space-between}
 header nav{gap:clamp(16px,2vw,34px)}
 h1{font:400 clamp(40px,4.8vw,84px)/1 Quivert,serif;letter-spacing:-.04em;margin:0}
-body:not(.workshop) header{height:68px;border-bottom:1px solid #e7e8e6}
+body:not(.workshop) header{height:68px;border-bottom:1px solid #e1ddd4}
 .workshop{position:relative;height:100svh;min-height:600px;isolation:isolate}
 .workshop header{position:absolute;left:0;right:0;top:clamp(22px,3.6vh,54px);z-index:3;align-items:flex-start;pointer-events:none}
 .workshop header a{pointer-events:auto}
 .workshop header nav{font-size:17px}
 .workshop header a[aria-current]{text-decoration:underline;text-underline-offset:6px}
-.resume{font:500 15px Instrument,Arial,sans-serif;letter-spacing:-.02em;padding:9px 17px;border:1px solid #dededc;border-radius:2em}
+.resume{font:500 15px Instrument,Arial,sans-serif;letter-spacing:-.02em;padding:9px 17px;border:1px solid #dbd7ce;border-radius:2em}
 .identity p{font-size:clamp(15px,1.23vw,21px);line-height:1.4;margin:12px 0 0;max-width:min(46vw,34em);text-wrap:balance}
-.identity p:before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#1e201e;vertical-align:.12em;margin-right:.5em}
+.identity p:before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--ink);vertical-align:.12em;margin-right:.5em}
 .identity a{display:inline;white-space:nowrap;border-bottom:1px solid #c8c9c6}
 main{position:relative;height:100%;overflow:hidden}
 .portrait,#pause{position:absolute;z-index:2;bottom:3%;display:flex;align-items:center;justify-content:center}
 .portrait{left:3%;width:clamp(72px,7.9vw,134px);aspect-ratio:1}
 .portrait img{width:100%;height:auto}
 #pause{right:3%;width:44px;height:44px;bottom:calc(2.7% + 4px)}
-#intro{pointer-events:none;position:absolute;transform:translate(0,-100%);width:94px;color:#1c1b1a;filter:drop-shadow(0 1px 1px #fff)}
-#intro span{display:inline-block;margin:0 0 -4px 48px;white-space:nowrap;font:400 19px Quivert,serif;transform:rotate(-5deg);background:white;border-radius:14px;padding:4px 10px}
+#intro{pointer-events:none;position:absolute;transform:translate(0,-100%);width:80px;color:var(--ink);filter:drop-shadow(0 1px 1px #fff)}
+#intro span{display:inline-block;margin:0 0 -4px 41px;white-space:nowrap;font:400 16px Quivert,serif;transform:rotate(-5deg);background:var(--panel);border-radius:14px;padding:3px 8px}
 #intro svg{display:block;width:92%;filter:drop-shadow(0 0 2px white)}
-button{background:#fff;color:inherit;cursor:pointer;font:inherit;border:1px solid #dddeda;border-radius:24px;padding:0 14px;height:40px;min-width:40px}
-button:hover{background:#f1f2ed}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #2557de;outline-offset:-2px}
+button{background:var(--panel);color:inherit;cursor:pointer;font:inherit;border:1px solid #dddeda;border-radius:24px;padding:0 14px;height:40px;min-width:40px}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #2557de;outline-offset:-2px}
 
 #world{position:absolute;inset:10% 0 11%;translate:0 clamp(5px,1.35svh,18px)}canvas,#still{display:block;width:100%;height:100%;position:absolute;object-fit:contain;touch-action:auto}
 #still{z-index:1;pointer-events:none;transform:scale(var(--overview-scale,.975))}
 [hidden]{display:none!important}
 .bottom{position:absolute;z-index:2;bottom:2.7%;width:100%;flex-direction:column-reverse;gap:10px;pointer-events:none}
-.bottom>*{pointer-events:auto}#zones{justify-content:center;flex-wrap:wrap;gap:5px;padding:5px;border:1px solid #e7e8e6;border-radius:34px;background:#fff;box-shadow:0 6px 20px #2439430d}
+.bottom>*{pointer-events:auto}#zones{justify-content:center;flex-wrap:wrap;gap:5px;padding:5px;border:1px solid #e1ddd4;border-radius:34px;background:var(--panel);box-shadow:0 6px 20px #2439430d}
 #zones button{font-size:15px;border:0;display:flex;gap:8px;align-items:center}
 #zones button:before{content:"";background:var(--accent);width:9px;height:9px;border-radius:50%}
-#zones [aria-pressed=true]{background:#1e201e;color:white}
-#links{font-size:14px;gap:8px 20px;flex-wrap:wrap;justify-content:center;background:#fff;padding:5px 12px;border-radius:15px}
+#zones [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#links{font-size:14px;gap:8px 20px;flex-wrap:wrap;justify-content:center;background:var(--panel);padding:5px 12px;border-radius:15px}
 #links:empty{display:none}
 #links a{border-bottom:1px solid #ccc}
 .tag{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;border:1px solid #eee;height:31px;padding:0 11px;box-shadow:0 3px 12px #1423240d}
@@ -60,7 +61,7 @@ button:hover{background:#f1f2ed}button:focus-visible,a:focus-visible,canvas:focu
  .tag{font-size:11px;height:25px;padding:0 6px}
  .portrait{left:5%;bottom:calc(2.7% + 64px);width:60px}
  #pause{right:5%;bottom:calc(2.7% + 64px);width:36px;min-width:36px;height:36px}
- #intro{width:62px}#intro span{font-size:15px;margin-left:28px}
+ #intro{width:55px}#intro span{font-size:14px;margin-left:25px}
 }
 @media(min-width:681px) and (max-width:880px){
  #links{max-width:calc(90% - 140px)}
@@ -73,7 +74,7 @@ button:hover{background:#f1f2ed}button:focus-visible,a:focus-visible,canvas:focu
  .bottom{bottom:clamp(88px,11svh,116px)}
  .portrait{bottom:18px}
  #pause{bottom:24px}
- #intro{width:43px}#intro span{font-size:13px;margin-left:17px}
+ #intro{width:39px}#intro span{font-size:12px;margin-left:16px}
  #zones button{flex-shrink:0;padding:0 7px}
  #links{position:absolute;top:calc(100% + 4px);left:calc(5% + 64px);right:calc(5% + 40px);gap:6px 9px;padding:4px 0}
  #links a{white-space:nowrap}
@@ -94,7 +95,7 @@ button:hover{background:#f1f2ed}button:focus-visible,a:focus-visible,canvas:focu
 #world #links.annotations{position:absolute;inset:0;max-width:none;display:block;pointer-events:none;padding:0;background:none;border:0;z-index:2}
 #links.annotations svg{position:absolute;inset:0;filter:drop-shadow(0 1px 1px #ffffffc9)}
 #links.annotations a,#links.annotations .school{position:absolute;white-space:nowrap;transform:translate(-50%,-50%);display:flex;align-items:center;font-size:clamp(14px,1.16vw,18px);letter-spacing:-.018em}
-#links.annotations a{background:#fff;pointer-events:auto;min-height:40px;padding:0 13px;border-radius:30px;border:1px solid #e3e5e6;box-shadow:0 3px 12px #21253712;gap:7px}
+#links.annotations a{background:var(--panel);pointer-events:auto;min-height:40px;padding:0 13px;border-radius:30px;border:1px solid #e3e5e6;box-shadow:0 3px 12px #21253712;gap:7px}
 #links.annotations a:after{content:"↗";color:var(--line);font-size:.9em}
 #links.annotations a:hover,#links.annotations a:focus-visible{border-color:var(--line);text-decoration:none}
 #links.annotations .school{margin:0;gap:9px;font-size:clamp(15px,1.22vw,19px);line-height:1.25;font-weight:600;text-shadow:0 0 4px #fff,0 0 9px #fff,0 0 13px #fff}
@@ -105,8 +106,7 @@ button:hover{background:#f1f2ed}button:focus-visible,a:focus-visible,canvas:focu
 @media(max-width:480px){#links.annotations.vertical a:after{display:none}}
 
 #world.focused canvas{mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 92%,transparent)}
-#world.focused:before{content:"";position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(white,transparent);pointer-events:none;z-index:1}
-@media(max-width:880px){#world.focused:before{display:none}}
+@media(min-width:881px){#world.focused canvas{mask-image:linear-gradient(to bottom,transparent,#000 80px,#000 92%,transparent)}}
 @media(max-width:520px){
  #links.annotations.teams.vertical a {font-size:clamp(12px,3.32vw,15px);padding:0 6px;min-height:39px}
  #links.annotations.teams.vertical a:after{display:none}
@@ -126,9 +126,14 @@ button:hover{background:#f1f2ed}button:focus-visible,a:focus-visible,canvas:focu
 #world:not(.live) canvas{visibility:hidden}
 #world .tag{z-index:2;min-height:34px;font-size:14px;border-color:#d5d8d9;box-shadow:0 2px 8px #14232414}
 .tag::after{content:"→";font-size:16px;line-height:1}
-#world .tag:is(:hover,:focus-visible),#zones button:hover{background:#202322;color:white}
-#hover{position:absolute;z-index:3;background:#181b1b;color:white;box-shadow:0 2px 9px #14171825;border-radius:22px;padding:8px 13px;pointer-events:none;white-space:nowrap;font-size:15px}
-#hint{position:absolute;bottom:calc(2.7% + 62px);left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;pointer-events:none;padding:4px 10px;color:#41464a;border-radius:20px;background:#fffffff2}
+#world .tag:focus-visible{background:var(--ink);color:var(--paper)}
+@media(hover:hover) and (pointer:fine){
+ button:hover{background:#efede6}
+ #world .tag:hover{background:var(--ink);color:var(--paper)}
+ #zones button[aria-pressed=false]:hover{background:#efede6;box-shadow:inset 0 0 0 1px #dcd8cf}
+}
+#hover{position:absolute;z-index:3;background:var(--ink);color:var(--paper);box-shadow:0 2px 9px #14171825;border-radius:22px;padding:8px 13px;pointer-events:none;white-space:nowrap;font-size:15px}
+#hint{position:absolute;bottom:calc(2.7% + 62px);left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;pointer-events:none;padding:4px 10px;color:#41464a;border-radius:20px;background:var(--paper)}
 .bottom #links a{display:flex;align-items:center;min-height:34px}
 .bottom #links a::after{content:" →";margin-left:5px}
 .bottom #links a[target=_blank]::after{content:" ↗"}

@@ -1279,7 +1279,7 @@ const {bike,bridge}=(()=>{
                 box(tower, .16 - j * .016, .84, .159 - j * .014, international, 0, .42 + j * .826, k * .394, .008);
             box(tower, .185, .29, .164, international, 0, .943, k * .394);
         }
-        for (const y of [.76, 1.496, 2.02, 2.514, 2.96, 3.237])
+        for (const y of [.76, 2.09, 2.57, 2.96, 3.237])
             box(tower, .111, .103, .788, international, 0, y);
         shadow(tower, 1.45, 2, .58);
         box(tower, .441, .31, 1.236, 0x999a92, 0, .153, 0, .03);

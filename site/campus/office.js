@@ -46,32 +46,62 @@ function makeOffice(T,shell,hardware,group,place,bench,callbacks){
   lit(x,5.31,11.77,2.52,.09,.14,steel)
   lit(x,5.28,11.77,2.46,.06,.158,led)
  }
- // Central loft over the desk cluster, with the stair along the rear.
- lit(7.93,2.89,9.555,6.22,.22,3.17,ink)
- lit(7.93,3.01,9.555,6.22,.04,3.17,desk)
- for(const x of [4.944,10.93])for(const z of [8.11,10.986]){
-  lit(x,1.425,z,.21,2.85,.207,ink)
+ // The front rail overlooks the entrance. The stair opens at the rear right.
+ const loft=3.03,front=6.7,rear=11.14,depth=rear-front
+ lit(7.93,2.89,(rear+front)/2,6.62,.22,depth,ink)
+ lit(7.93,3.01,(rear+front)/2,6.62,.04,depth,desk)
+ for(const x of [4.754,11.104])for(const z of [front+.135,10.986]){
+  lit(x,1.425,z,.19,2.85,.19,ink)
   lit(x,2.682,z,.297,.218,.296,steel)
-  lit(x,1.43,z-.042,.167,2.66,.16,gray)
+  lit(x,1.43,z-.042,.145,2.66,.16,gray)
  }
- for(let i=0;i<=8;i++)lit(4.944+i*.748,3.52,8.012,.045,1.02,.045,ink)
- for(let j=0;j<9;j++)lit(7.93,3.127+.111*j,8.009,6.11,.023,.025,ink)
- for(const x of [4.906,10.96]){
-  lit(x,4.026,9.555,.055,.065,3.1,ink)
-  for(let j=0;j<9;j++)lit(x,3.509,8.303+.34*j,.032,1,.032,ink)
+ function railing(x,z,length,angle){
+  const rail=group(shell,x,loft,z,1,angle)
+  const count=Math.ceil(length/.83)
+  for(let j=0;j<=count;j++)box(rail,.046,1.01,.046,ink,j*length/count,.502,0)
+  for(let j=1;j<=8;j++)box(rail,length,j===8?.057:.022,.034,ink,length/2,j*.124,0)
  }
- lit(10.325,2.945,11.88,1.42,.17,1.52,ink)
- for(let i=0;i<16;i++)lit(9.53-i*.215,2.92-i*.184,12.03,.232,.095,1.12,gray)
- for(const z of [11.46,12.6]){
-  strut([9.65,2.92,z],[6.18,.025,z],.08)
-  strut([9.65,3.92,z],[6.18,1.025,z],.042)
-  for(let j=0;j<=8;j++)lit(9.65-j*.434,3.42-j*.362,z,.044,1,.044,ink)
+ railing(4.69,6.756,6.48,0)
+ // Looking in from the entrance, the printer side is on the right.
+ // Leave the last metre of that rail open for the stair landing.
+ railing(4.69,11.07,.78,0)
+ railing(6.61,11.07,4.56,0)
+ for(const x of [4.69,11.17])railing(x,6.756,4.314,-Math.PI/2)
+ const stairs=group(shell);stairs.name='Switchback stairs'
+ const stepRise=loft/18,run=.32
+ function flight(start,z,base,direction){
+  const end=start+direction*9*run
+  for(let j=0;j<9;j++){
+   box(stairs,run+.015,.078,.934,gray,start+direction*(j+.5)*run,base+stepRise*(j+1)-.039,z)
+  }
+  for(const side of [-.448,.448]){
+   const line=z+side
+   for(const h of [.016,1.01])rod(stairs,[start,base+h,line],[end,base+h+loft/2,line],h<1?.067:.034,ink)
+   for(let j=0;j<=9;j+=3)box(stairs,.045,1,.045,ink,start+j*direction*run,base+j*stepRise+.505,line)
+  }
  }
- cyl(shell,.155,6.91,steel,7.96,2.65,7.888,'x')
- for(let i=0;i<9;i++)cyl(shell,.168,.028,gray,4.932+i*.751,2.65,7.888,'x')
- for(let i=0;i<13;i++)lit(10.84-i*.086,3.13,7.936,.088,1.839,.028,i%2?wall:0xb5403a)
- lit(10.577,3.643,7.911,.606,.812,.022,0x233a5e)
- for(let j=0;j<5;j++)for(let i=0;i<4;i++)lit(10.36+i*.142,3.34+j*.149,7.895,.031,.031,.012,wall)
+ flight(6.61,11.67,0,1)
+ flight(9.49,12.705,loft/2,-1)
+ function landing(x,width,y){
+  box(stairs,width,.165,2.025,ink,x,y-.083,12.168)
+  for(const s of [-1,1])box(stairs,.098,y,.098,ink,x,y/2,12.168+s*.89)
+ }
+ landing(10.04,1.1,loft/2)
+ landing(6.04,1.14,loft)
+ for(const [x,y] of [[10.55,loft/2],[5.495,loft]]){
+  const direction=x>8?-1:1
+  for(const z of [11.218,13.15]){
+   box(stairs,.049,1,.049,ink,x,y+.5,z)
+   if(x>8||z>12)box(stairs,1.09,.055,.055,ink,x+direction*.54,y+1,z)
+  }
+  box(stairs,.055,.055,1.98,ink,x,y+1,12.175)
+ }
+ // The front edge of the upper landing is the opening onto the deck.
+ cyl(shell,.155,6.91,steel,7.96,2.65,front-.081,'x')
+ for(let i=0;i<9;i++)cyl(shell,.168,.028,gray,4.932+i*.751,2.65,front-.081,'x')
+ for(let i=0;i<13;i++)lit(10.84-i*.086,3.13,front-.034,.088,1.839,.028,i%2?wall:0xb5403a)
+ lit(10.577,3.643,front-.059,.606,.812,.022,0x233a5e)
+ for(let j=0;j<5;j++)for(let i=0;i<4;i++)lit(10.36+i*.142,3.34+j*.149,front-.075,.031,.031,.012,wall)
  function screen(p,x,y,z,w,h,angle=0){
   const g=group(p,x,y,z,1,angle)
   box(g,w,h,.073,black,0,0,0,.027)
@@ -91,7 +121,7 @@ function makeOffice(T,shell,hardware,group,place,bench,callbacks){
   box(g,.49,.56,.092,ink,0,.758,.227,.045).rotation.x=.12
  }
  function computer(x,z,y,angle=Math.PI,mine=false){
-  const p=bench(shell,x,z,y?1.85:1.72,y?.91:.79,desk,.77)
+  const p=bench(shell,x,z,y?1.535:1.72,y?.714:.79,desk,.77)
   p.position.y+=y
   p.rotation.y=angle
   p.name=y?'Loft desk':'Office desk'
@@ -105,11 +135,75 @@ function makeOffice(T,shell,hardware,group,place,bench,callbacks){
   box(p,.092,.038,.133,wall,.287,.029,.238,.012)
   // Desks face their own chairs along their local +Z. Slide the chair
   // at the dual monitors toward the next desk to leave a standing spot.
-  const back=y?.753:.644,offset=mine?-.61:0
+  const back=y?.68:.644,offset=mine?-.61:0
   chair(x+Math.sin(angle)*back+Math.cos(angle)*offset,
         z+Math.cos(angle)*back-Math.sin(angle)*offset,y,angle)
  }
- for(const x of [5.948,7.89,9.835])computer(x,10.528,3.03)
+ // The chair sits on local +Z, so the view from each seat is along -Z.
+ computer(7.09,7.20,loft,0)
+ computer(8.77,7.20,loft,0)
+ computer(5.14,8.62,loft,Math.PI/2)     // printers
+ computer(10.72,8.62,loft,-Math.PI/2)   // racks
+
+ const lounge=group(shell,8.085,loft,10.43)
+ lounge.name='Loft lounge'
+ // A flat woven runner. Keep the stepped diamonds legible at map scale.
+ const weave=document.createElement('canvas')
+ weave.width=512;weave.height=256
+ const pen=weave.getContext('2d')
+ for(const [margin,color] of [[0,'#a54b32'],[9,'#f5cd91'],[16,'#944532'],[24,'#d47543']]){
+  pen.fillStyle=color;pen.fillRect(margin,margin,512-2*margin,256-2*margin)
+ }
+ for(const x of [106,256,406])for(const [size,color] of [[74,'#ffe2a9'],[55,'#923d30'],[31,'#e89856']]){
+  pen.fillStyle=color
+  pen.beginPath();pen.moveTo(x-size,128);pen.lineTo(x,128-size)
+  pen.lineTo(x+size,128);pen.lineTo(x,128+size);pen.fill()
+ }
+ const woven=new T.CanvasTexture(weave)
+ woven.colorSpace=T.SRGBColorSpace;woven.anisotropy=4
+ const runner=place(lounge,new T.Mesh(new T.PlaneGeometry(3.53,1.765),new T.MeshStandardMaterial({map:woven,roughness:1})),-.15,.012,-1.16)
+ runner.rotation.x=-Math.PI/2
+ // The sofa backs onto the far railing, facing the center of the balcony.
+ const sofa=group(lounge);sofa.name='Window sofa'
+ for(const x of [-1.19,1.19])for(const z of [-.33,.31])cyl(sofa,.056,.21,ink,x,.107,z)
+ box(sofa,2.78,.294,.97,0x20504c,0,.28,0,.11)
+ box(sofa,2.78,.78,.24,0x275a56,0,.595,.394,.106)
+ for(const x of [-.819,0,.819]){
+  box(sofa,.81,.215,.78,0x458c7a,x,.465,-.108,.09)
+  box(sofa,.81,.581,.265,0x387e70,x,.763,.196,.11).rotation.x=.18
+ }
+ for(const s of [-1,1]){
+  box(sofa,.224,.489,.968,0x316f62,s*1.321,.563,0,.098)
+  box(sofa,.446,.446,.184,s>0?0xe89a44:0xfee7c1,s*.955,.775,-.104,.089).rotation.set(.26,s*-.42,s*-.18)
+ }
+ function fern(x,z,size,pot){
+  const root=group(shell,x,loft,z,size)
+  cyl(root,.244,.414,pot,0,.207,0)
+  cyl(root,.261,.072,pot,0,.403,0)
+  cyl(root,.211,.023,0x50332b,0,.435,0)
+  for(let j=0;j<9;j++){
+   const stem=group(root,0,.427,0,1,j*2.4)
+   const leaf=ball(stem,1,[0x226b45,0x509050,0x8ab453][j%3],0,.38+j*.038,.25-j*.023)
+   leaf.scale.set(.122,.42,.085);leaf.rotation.x=.86-j*.103
+  }
+ }
+ fern(5.015,10.37,.94,0xb56640)
+ fern(10.745,10.49,1.16,0xf2d4aa)
+ fern(10.81,7.206,.75,0xb56640)
+ const lamp=group(shell,9.935,loft,10.38)
+ lamp.name='Warm reading light'
+ cyl(lamp,.235,.06,ink,0,.036,0)
+ cyl(lamp,.031,1.61,0x9f6830,0,.81,0)
+ const shade=new T.MeshBasicMaterial({color:0xffdf9c})
+ place(lamp,new T.Mesh(new T.CylinderGeometry(.255,.371,.437,18),shade),0,1.652,0)
+ cyl(lamp,.265,.026,new T.MeshBasicMaterial({color:0xfff7d9}),0,1.875,0)
+ // A warm pool on the deck without a second shadow pass.
+ const light=document.createElement('canvas');light.width=light.height=128
+ const paint=light.getContext('2d'),pool=paint.createRadialGradient(64,64,0,64,64,64)
+ pool.addColorStop(0,'#ffca62d9');pool.addColorStop(1,'#ffc65900')
+ paint.fillStyle=pool;paint.fillRect(0,0,128,128)
+ const glow=place(lamp,new T.Mesh(new T.PlaneGeometry(1.96,1.96),new T.MeshBasicMaterial({map:new T.CanvasTexture(light),transparent:true,depthWrite:false,blending:T.AdditiveBlending})),.03,.018,-.3)
+ glow.rotation.x=-Math.PI/2
  // Across the office the seated directions are → → ← ←. The middle
  // monitors are back to back and both aisles run parallel to the doorway.
  const rowX=[5.535,7.506,8.354,10.325],deskZ=[5.48,7.25,9.02]
@@ -312,6 +406,7 @@ function makeOffice(T,shell,hardware,group,place,bench,callbacks){
  }
  box(body,.08,.025,.029,navyBlue,0,1.63,.33)
  for(let j=0;j<3;j++)box(body,.045,.075,.011,0xe8bc5a,(j-1)*.062,1.105,.163)
+ avatar.name="Aryan"
  const joints=[-1,1].map(s=>{
   const hip=group(body,s*.135,.758,0),arm=group(body,s*.322,1.217,0)
   box(hip,.205,.65,.235,0x51503e,0,-.322,0,.052)
@@ -359,68 +454,137 @@ function makeOffice(T,shell,hardware,group,place,bench,callbacks){
  }
  walk(avatar,body,joints,route,{speed:1.46,task:(i,s,t,w)=>w*(i===0?.86+.055*Math.sin(10*t+s):s===1?.92:0)})
 
- // Small silhouettes from the reference photos. Each person has a separate
- // aisle, so the loops can run at independent speeds without crossing.
- function coworker({path,shirt,pants,hair,skin,style,height,tablet=false,...timing}){
-  const person=group(shell,0,0,0,height/2.05),torso=group(person)
-  const face=group(torso,0,1.59,0)
-  box(torso,.56,.624,.348,shirt,0,1.01,0,.1)
-  oval(face,skin,0,0,0,.322,.335,.304)
-  oval(face,hair,0,.156,-.052,.356,.269,.333)
-  if(style==='curls'){
-   for(let j=0;j<10;j++){
-    const a=j*.6283
-    oval(face,hair,.26*Math.sin(a),.229+.04*Math.sin(3*a),.24*Math.cos(a),.137,.148,.138)
-   }
-   oval(face,hair,0,.324,0,.264,.164,.265)
-   box(torso,.022,.57,.016,gray,0,1,.173)
-  }else if(style==='waves'||style==='hood'){
-   const length=style==='waves'?.412:.29
-   oval(face,hair,0,-.034,-.163,.35,length+.085,.204)
-   for(const side of [-1,1]){
-    const strand=oval(face,hair,.307*side,-.025,.012,.1,length,.212)
-    strand.rotation.z=.105*side
-   }
-   if(style==='hood')oval(torso,shirt,0,1.217,-.183,.339,.21,.169)
-  }else{
-   oval(face,hair,.023,.246,.136,.334,.179,.177).rotation.z=-.16
-   for(let j=-1;j<=1;j++)box(torso,.022,.501,.014,ink,.145*j,1,.171)
-   for(let j=-1;j<=1;j++)box(torso,.513,.024,.015,ink,0,1+.165*j,.172)
+ // Each route uses its own strip of clear floor. Stagger the half turns so
+ // at most one coworker is stopped at an endpoint at any instant.
+ const crew=[
+  // Blue plaid, tied-back hair and red earbuds at the tool bench.
+  {look:'plaid',hair:0x805239,shirt:0x36517b,pants:0x373e47,skin:0xeab68b,
+   route:[[14.37,5.18],[16.67,5.17],[18.53,4.81],[18.76,3.05]]},
+  // Black jacket, green tee and round frames, carrying a tablet.
+  {look:'glasses',hair:0x201b1a,shirt:0x243249,pants:0x484f5d,skin:0xc58658,
+   route:[[11.69,5.62],[12.65,6.22],[14.47,7.56],[15.82,8.05]]},
+  {look:'hood',hair:0x583421,shirt:0x354d75,pants:0xc39f76,skin:0xd99c6e,
+   route:[[11.96,9.1],[13.91,8.99],[16,9.13]]},
+  {look:'waves',hair:0xbe884c,shirt:0x869687,pants:0x91afc0,skin:0xf1bf9f,
+   route:[[.72,7.64],[2.47,7.93],[4.43,7.73]]},
+  {look:'olive',hair:0x201d21,shirt:0x797844,pants:0x6794b4,skin:0xe6a278,
+   route:[[.72,10.68],[3.46,10.52],[5.48,10.26]]},
+  {look:'cream',hair:0x261c1a,shirt:0xffeed1,pants:0x65704b,skin:0x975333,
+   route:[[1.62,.95],[4.22,.97],[6.67,1.24],[7.87,1.11]]},
+  {look:'copper',hair:0xa34d29,shirt:0xe4b78b,pants:0x30415a,skin:0xf1b48d,
+   route:[[5.91,3.92],[7.97,3.91],[8.32,3.15],[8.32,1.94]]},
+  // The two party hats are small silhouettes above the usual hairline.
+  {look:'spiral',hair:0x271f20,shirt:0x586c8d,pants:0x243550,skin:0xc17b53,
+   route:[[19.12,.75],[22.58,.55],[25.7,.62]]},
+  {look:'holly',hair:0xb47a45,shirt:0x966348,pants:0x4a4741,skin:0xf0bfa1,
+   route:[[15.33,6.29],[17.96,6.32],[19.84,5.65],[19.94,4.03]]},
+  {look:'long',hair:0x36251f,shirt:0xc3ad97,pants:0x47454a,skin:0xb7784e,
+   route:[[20.98,5.92],[21.12,3.95],[20.99,2.79],[24.62,2.78]]},
+  {look:'swept',hair:0x603b25,shirt:0x854932,pants:0x426788,skin:0xe9b485,
+   route:[[12.49,-7.41],[12.56,-9.78],[13.07,-10.93],[13.07,-11.87]]}
+ ]
+ function coworker({look,shirt,hair,pants,skin,route},index){
+  const person=group(shell,0,0,0,.932),torso=group(person)
+  person.name='Gradient coworker · '+look
+  const leg=look==='cream'?.189:0,back=look==='cream'?.11:0
+  const face=group(torso,0,1.58+leg+back,0)
+  const beard=['copper','cream','long','spiral','hood'].includes(look)
+  const tee=['cream','copper','olive'].includes(look)
+  const tablet=look==='glasses',hood=look==='hood',brown=0x45291f
+  const top=hood?shirt:hair
+  box(torso,.56,.623+back,.35,shirt,0,1.012+leg+back/2,0,.115)
+  oval(face,skin,0,0,0,.329,.342,.311)
+  oval(face,top,0,.155,-.064,.364,.282,.348)
+  for(const s of [-1,1]){
+   oval(face,skin,s*.317,-.016,.004,.057,.079,.053)
+   oval(face,ink,s*.125,.006,.286,.029,.039,.024)
+   rod(face,[s*.068,.086,.297],[s*.165,.093,.273],.014,hair)
+   rod(face,[0,-.119,.292],[s*.076,-.091,.288],.012,brown)
+   if(beard)oval(face,hair,s*.244,-.101,.078,.072,.147,.111)
+   if(tablet||look==='plaid')oval(face,tablet?wall:0xd73529,s*.361,-.006,.053,.034,.046,.034)
   }
-  const limbs=[-1,1].map(s=>{
-   oval(face,ink,s*.126,.003,.281,.028,.041,.021)
-   const hip=group(torso,s*.137,.75,0),arm=group(torso,s*.326,1.21,0)
-   box(hip,.215,.64,.235,pants,0,-.318,0,.05)
-   box(hip,.236,.132,.335,style==='waves'?wall:ink,0,-.681,.042,.047)
-   cyl(arm,.103,.465,shirt,0,-.203,0)
-   oval(arm,skin,0,-.479,0,.081,.094,.077)
-   return {hip,arm,s}
-  })
+  if(beard)oval(face,hair,0,-.201,.059,.272,.15,.215)
+  if(look==='spiral'||tablet||look==='waves'){
+   for(let j=0;j<10;j++){
+    const a=j*Math.PI/5
+    oval(face,hair,.256*Math.sin(a),.226+.042*Math.sin(3*a),.231*Math.cos(a),.133,.142,.124)
+   }
+  }else if(look==='olive'){
+   for(const s of [-1,1])oval(face,hair,s*.163,.222,.153,.21,.165,.191).rotation.z=.35*s
+  }else if(look!=='cream'){
+   oval(face,top,.039,.236,.121,.329,.167,.19).rotation.z=-.2
+  }
+  if(look==='waves'||look==='long'||look==='spiral'||hood){
+   const length=hood||look==='spiral'?.267:.414
+   oval(face,top,0,-.035,-.177,.36,length+.055,.221)
+   for(const s of [-1,1]){
+    oval(face,top,s*.306,-.03,-.018,.103,length,.185).rotation.z=s*.086
+    if(look==='waves')for(let j=0;j<4;j++)oval(face,hair,s*(.298+.023*(j%2)),.17-j*.161,.024,.129,.148,.139)
+   }
+   if(hood||look==='spiral')oval(torso,shirt,0,1.224,-.156,.334,.212,.173)
+  }
+  if(look==='plaid'||look==='copper'){
+   oval(face,hair,0,.084,-.398,.151,.152,.144)
+   if(look==='plaid')oval(face,hair,0,-.089,-.454,.125,.218,.098).rotation.x=.32
+  }
+  if(['plaid','long','holly'].includes(look)){
+   for(const side of [-1,1])for(let j=-1;j<=1;j++){
+    box(torso,.029,.495,.012,ink,.146*j,1,.174*side)
+    box(torso,.506,.022,.014,j?ink:wall,0,1+.165*j,.174*side)
+   }
+   box(torso,.175,.512,.013,look==='holly'?brown:wall,0,1,.186)
+  }
   if(tablet){
+   for(const s of [-1,1]){
+    place(face,new T.Mesh(new T.TorusGeometry(.102,.014,5,16),mat(ink)),s*.134,.01,.303)
+    box(face,.022,.03,.308,ink,s*.239,.017,.155)
+   }
+   box(face,.078,.021,.025,ink,0,.023,.315)
+   box(torso,.208,.55,.021,0x357662,0,1,.174)
    const pad=group(torso,0,1.035,.46)
    pad.rotation.x=-.58
    box(pad,.589,.387,.038,ink,0,0,0,.016)
    box(pad,.517,.311,.013,0x7198b3,0,0,-.022)
   }
-  walk(person,torso,limbs,path,{...timing,carrying:tablet,task:(i,s,t,w)=>{
-   if(style==='waves')return s===1?w*(.91+.12*Math.sin(3*t)):0
-   return w*(.71+.061*Math.sin(t*5+s))
-  }})
+  if(look==='spiral'||look==='holly'){
+   cyl(face,.368,.146,wall,0,.292,0)
+   if(look==='spiral'){
+    const points=[]
+    for(let j=0;j<=44;j++){
+     const f=j/44,a=f*Math.PI*6,r=.288-.211*f
+     points.push(new T.Vector3(r*Math.cos(a),.368+.45*f,r*Math.sin(a)))
+    }
+    place(face,new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),45,.031,5),mat(0xe12f37)))
+    ball(face,.089,wall,.073,.823,0)
+   }else{
+    place(face,new T.Mesh(new T.ConeGeometry(.325,.418,14),mat(0x246e53)),0,.556,0)
+    ball(face,.085,wall,0,.761,0)
+    for(let j=0;j<8;j++)ball(face,.047,[0xd03828,0xf4be32,0x3696de][j%3],.354*Math.cos(j*.785),.295,.354*Math.sin(j*.785))
+   }
+  }
+  const limbs=[-1,1].map(s=>{
+   const hip=group(torso,s*.135,.75+leg,0),arm=group(torso,s*.33,1.21+leg+back,0)
+   box(hip,.212,.64+leg,.233,leg?skin:pants,0,-.318-leg/2,0,.05)
+   if(look==='cream')box(hip,.233,.432,.266,pants,0,-.18,0,.043)
+   box(hip,.234,.137,.329,tee||look==='waves'?wall:ink,0,-.678-leg,.042,.044)
+   cyl(arm,.106,tee?.232:.465,shirt,0,tee?-.087:-.203,0)
+   if(tee)cyl(arm,.082,.239+back,skin,0,-.317-back/2,0)
+   if(look==='spiral')for(let j=-1;j<=1;j++)box(arm,.016,.402,.021,wall,s*.096,-.204,j*.043)
+   oval(arm,skin,0,-.477-back,.017,.082,.094,.079)
+   return {hip,arm,s}
+  })
+  // Each run takes 4.65 seconds, followed by a short turn to face back.
+  // The distances vary, so strides and speeds stay individual.
+  const distance=route.slice(1).reduce((d,[x,z],j)=>d+Math.hypot(x-route[j][0],z-route[j][1]),0)
+  const path=route.concat(route.slice(1,-1).reverse())
+  for(const j of [0,route.length-1]){
+   const [x,z]=path[j],[nx,nz]=path[j+1]||path[0]
+   path[j]=[x,z,Math.atan2(nx-x,nz-z),.41]
+  }
+  walk(person,torso,limbs,path,{speed:distance/4.65,offset:3.2+((index*7+3)%11)*.46+(index%2)*5.06,
+   carrying:tablet,task:()=>0})
  }
- // Gray sweater at the demo, dark fleece carrying a tablet, navy hoodie by
- // the servers, and a checked overshirt upstairs.
- coworker({style:'waves',shirt:0x898574,pants:0x92adbf,hair:0xb27a42,skin:0xefba93,
-  height:1.77,speed:1.08,offset:8.3,
-  path:[[12.86,3.998,-2.89,4.5],[13.84,4.599],[15.1,5.138],[16.32,5.124,Math.PI,3.4],[15.1,5.138],[13.84,4.599]]})
- coworker({style:'curls',shirt:0x31343c,pants:0x5e624c,hair:0x211c19,skin:0xb9744c,
-  height:1.87,speed:1.22,offset:5.8,tablet:true,
-  path:[[11.544,6.412,.822,3.8],[13.06,7.29],[15.032,8.34,.14,4.4],[13.06,7.29]]})
- coworker({style:'hood',shirt:0x34496a,pants:0xd7c1a1,hair:0x976039,skin:0xf3c9a3,
-  height:1.82,speed:1.29,offset:1.1,
-  path:[[12.11,9.017,0,3.6],[13.33,8.779],[14.11,9.009,0,5.1],[13.33,8.779]]})
- coworker({style:'plaid',shirt:0x9e654d,pants:0x323c45,hair:0x744a2f,skin:0xf0bb90,
-  height:1.85,speed:1.1,offset:10.4,floor:3.037,
-  path:[[5.56,8.656,.26,5.4],[10.216,8.656,-.23,4.1]]})
+ crew.forEach(coworker)
  callbacks.push(t=>{
   for(let k=0;k<count;k++){
    const f=(k*.618+t*.26)%1,a=k*2.1739+t+f*1.26+Math.sin(k*56.1),r=.12+(.64+.48*Math.cos(k*45.71))*f
