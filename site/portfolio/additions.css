@@ -1,0 +1,38 @@
+.site-footer {background-image:url('media/WjZVYjfVNTdo9UKicX5AdploJGc.webp')}
+.site-header .compact-nav{display:none}
+@media(max-width:600px){
+ .site-header .wide-nav{display:none}
+ .site-header .compact-nav{display:flex}
+}
+
+.project-lead {display:grid;grid-template-columns:minmax(0,1fr) 30%;align-items:center;column-gap:4%;margin:0 auto 28px}
+.project-lead .article-body {margin:0}
+.project-lead .article-body p:last-child {margin-bottom:0}
+.study {pointer-events:none;user-select:none;display:block;width:100%;aspect-ratio:1.2;height:auto;border:0;mix-blend-mode:multiply}
+.article-body > .study {width:32%;float:right;margin:0 0 14px 24px}
+.article-body .article-image {clear:both}
+@media(max-width:700px){
+ .project-lead {display:block;margin-bottom:8px}
+ .study,.article-body > .study {float:none;width:min(65%,240px);aspect-ratio:1.4;margin:8px auto}
+}
+@media print{.study{display:none}.project-lead{display:block}}
+
+/* EME 50 gallery. Keep the drawing at full width and both parts at the same scale. */
+.eme-pair,.eme-stack {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:28px 0 44px}
+.eme-pair figure,.eme-stack figure {margin:0}
+.eme-pair img,.eme-stack img,.eme-drawing img {display:block}
+.eme-pair img {aspect-ratio:3/4;object-fit:contain}
+.eme-pair figcaption,.eme-drawing figcaption,.eme-stack figcaption {margin-top:10px;line-height:1.4;font-size:clamp(14px,1.1vw,16px)}
+.eme-pair strong {display:block;font-size:1.1em;margin-bottom:3px}
+.eme-stack {grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:56px}
+.eme-stack h2 {margin-top:0;line-height:1.15;text-wrap:balance}
+@media(max-width:640px){
+ .eme-stack {grid-template-columns:1fr;gap:0;margin-top:36px}
+ .eme-pair {margin-bottom:24px}
+}
+.eme-meta {display:grid;grid-template-columns:auto auto auto 1fr;align-items:baseline;gap:4px 12px;padding:16px 0;border-block:1px solid #1a211e26}
+.eme-meta p {margin:0;font-size:clamp(14px,1.22vw,17px)}
+.eme-meta p:first-child,.eme-meta p:nth-child(4) {grid-column:1;font-weight:bold;padding-right:8px}
+.eme-meta p:nth-child(3) {grid-column:3/-1}
+@media(max-width:460px){.eme-meta {column-gap:6px}}
+#haptics,#kayak,#totems {scroll-margin-top:clamp(90px,15vh,156px)}

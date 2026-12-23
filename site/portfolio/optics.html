@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><title>Keysight optics lab</title>
+<style>body{margin:0}canvas{display:block;width:100%;height:100svh}img{position:absolute;width:100%;height:100%;object-fit:contain}</style>
+<body data-ambient><img src="media/6Iei0XxyPOH4loPhb0JWAiQNXg4.webp" alt="Keysight"><canvas></canvas>
+<script src="../three-r169.js"></script><script src="../Studies/kit.js"></script>
+<script src="../Studies/viewer.js"></script><script src="../campus/optics.js"></script>
+<script>
+function buildModel(T){
+ const root=new T.Group(),callbacks=[],{box}=kit(T)
+ function group(p,x=0,y=0,z=0,s=1,a=0){
+  const g=new T.Group()
+  p.add(g);g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=a;return g
+ }
+ function bench(p,x,z,w,d,finish,h){
+  const deck=group(p,x,h,z)
+  box(deck,w,.1,d,finish,0,-.05,0)
+  for(const i of [-1,1])for(const j of [-1,1])box(deck,.08,h,.08,0x273451,i*(w/2-.1),-h/2,j*(d/2-.1))
+  return deck
+ }
+ opticsLab(T,root,group,bench,callbacks)
+ return {root,duration:9,view:[5,4,7],setTime(t){callbacks.forEach(fn=>fn(t))}}
+}
+</script><script src="ambient.js"></script></body></html>
