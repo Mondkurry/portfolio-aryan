@@ -15,6 +15,7 @@ def git(*args):
 def aliases():
     # Preserve inbound links from the earlier portfolio without touching .htaccess.
     yield 'about/index.html', '../about.html'
+    yield 'contact/index.html', '../about.html#contact'
     yield 'works/index.html', '../projects.html'
     for slug in ('llnl','keysight','mtr-internship','themakebox','sss','lara',
                  'gyroscope-and-totem','ieee-line','aragon-robotics',
@@ -26,12 +27,14 @@ def aliases():
 
 def redirect(target):
     href=escape(target)
+    path, _, fragment=target.partition('#')
+    hash_js=f'"#{fragment}"' if fragment else 'location.hash'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aryan Mondkar</title>
 <link rel="canonical" href="{href}">
-<script>location.replace("{href}"+location.search+location.hash)</script>
+<script>location.replace("{escape(path)}"+location.search+{hash_js})</script>
 <meta http-equiv="refresh" content="0;url={href}"></head>
 <body><a href="{href}">Continue to the portfolio</a></body></html>
 '''.encode()
@@ -48,7 +51,9 @@ def build(out):
             raise ValueError(key)
         files[key]=path.read_bytes()
     for key, target in aliases():
-        if target.replace('../','') not in files or key in files:
+        page, _, fragment=target.partition('#')
+        content=files.get(page.replace('../',''))
+        if not content or key in files or (fragment and f'id="{fragment}"'.encode() not in content):
             raise ValueError(target)
         files[key]=redirect(target)
     files['assets/resume.pdf']=files['portfolio/media/resume.pdf']
