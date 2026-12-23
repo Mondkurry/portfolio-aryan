@@ -71,13 +71,38 @@ def deploy(archive, root, state):
         atomic_write(state, json.dumps(hashes, sort_keys=True, indent=2).encode(), 0o600)
         print(f"Deployed {len(new)} files; removed {len(set(old) - set(new))} managed paths")
 
+def approved_stage(archive, root, state, approved):
+    # Future builds stay in staging until the reviewed manifest hash is updated.
+    home = Path.home()
+    stage = home / "portfolio-pipeline-test"
+    manifest = home / "portfolio-pipeline-test-manifest.json"
+    if (root != home / "public_html" or state != home / "portfolio-live-manifest.json"
+            or any(p.is_symlink() for p in (root, state, stage, manifest))):
+        raise ValueError("Unexpected deployment path")
+    raw = manifest.read_bytes()
+    if digest(raw) != approved:
+        print("Staged only. This release has no matching approval.")
+        return False
+    staged = json.loads(raw)
+    with ZipFile(archive) as z:
+        if {name: digest(z.read(name)) for name in z.namelist()} != staged:
+            raise ValueError("Current build differs from approved staging")
+    for name, expected in staged.items():
+        if digest(safe_path(stage, name).read_bytes()) != expected:
+            raise ValueError(f"Staged file changed: {name}")
+    if set(json.loads(state.read_text())) != set(staged):
+        raise ValueError("Review added or removed live paths before publishing")
+    return True
+
 def main():
-    if len(sys.argv) != 3:
-        raise SystemExit("Usage: deploy.py TARGET MANIFEST")
+    if len(sys.argv) != 3 and not (len(sys.argv) == 5 and sys.argv[3] == "--approved-stage"):
+        raise SystemExit("Usage: deploy.py TARGET MANIFEST [--approved-stage SHA256]")
+    root, state = map(Path, sys.argv[1:3])
     with tempfile.TemporaryDirectory() as temp:
         archive = Path(temp) / "release.zip"
         nixihost.build(archive)
-        deploy(archive, sys.argv[1], sys.argv[2])
+        if len(sys.argv) == 3 or approved_stage(archive, root, state, sys.argv[4]):
+            deploy(archive, root, state)
 
 if __name__ == "__main__":
     main()

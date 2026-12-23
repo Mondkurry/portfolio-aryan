@@ -3,4 +3,5 @@ deployment:
   tasks:
     - /bin/mkdir -p $HOME/portfolio-pipeline-test
     - /usr/bin/python3 $HOME/repositories/portfolio-aryan/deploy.py $HOME/portfolio-pipeline-test $HOME/portfolio-pipeline-test-manifest.json
+    - /usr/bin/python3 $HOME/repositories/portfolio-aryan/deploy.py $HOME/public_html $HOME/portfolio-live-manifest.json --approved-stage bb28f8114da1271022487bea3fab2e32a5dae8713b23ee02c2b87eb569c1888d
 
